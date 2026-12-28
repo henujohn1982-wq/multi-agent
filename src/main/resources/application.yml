@@ -1,0 +1,17 @@
+spring.application.name: multi-agent
+spring.config.import: optional:file:./config/secrets.properties
+server.address: 127.0.0.1
+server.port: ${PORT:8080}
+
+agents:
+  openai:
+    api-key: ${OPENAI_API_KEY:}
+    live: ${OPENAI_LIVE:true}
+    model: ${OPENAI_MODEL:gpt-5.4-mini}
+  google:
+    live: ${GOOGLE_LIVE:false}
+    model: ${GOOGLE_MODEL:gemini-3.1-flash-lite}
+  agentscope:
+    api-key: ${AGENTSCOPE_API_KEY:${OPENAI_API_KEY:}}
+    live: ${AGENTSCOPE_LIVE:true}
+    model: ${AGENTSCOPE_MODEL:gpt-4.1-mini}

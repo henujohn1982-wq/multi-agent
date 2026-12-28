@@ -1,0 +1,30 @@
+* { box-sizing: border-box }
+body { margin: 0; font: 15px/1.6 system-ui, sans-serif; color: #172631; background: #f4f6f8 }
+header, main { width: min(1080px, 92%); margin: auto }
+header, .meta { display: flex; align-items: center; justify-content: space-between }
+header { padding: 20px 0; border-bottom: 1px solid #dce2e7; font-size: 17px }
+.logo { font-size: 22px; margin-right: 6px }
+small, p, output { color: #526574 }
+h1 { margin: 36px 0 4px; font-size: clamp(26px, 4vw, 36px); line-height: 1.35 }
+p { margin: 0 }
+.examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 370px), 1fr)); gap: 22px; margin-top: 26px }
+form { --ink: #086859; --light: #eaf6f1; background: white; border: 1px solid #dce2e7; border-radius: 18px; padding: clamp(18px, 3vw, 30px) }
+form + form { --ink: #2b52a0; --light: #eef3ff }
+form:nth-child(3) { --ink: #8b3d16; --light: #fff1e8 }
+.meta { color: var(--ink); font-size: 14px; font-weight: 650 }
+.mode { background: var(--light); border-radius: 14px; padding: 3px 10px; font-size: 12px }
+h2 { font-size: 23px; margin: 13px 0 4px }
+form p { min-height: 3.2em }
+.flow { margin: 22px 0; background: var(--light); border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 6%; padding: 16px }
+.flow div { display: grid; gap: 8px }
+.flow span { min-width: 94px; text-align: center; padding: 6px; border-radius: 7px; color: var(--ink); background: white; font-size: 14px }
+.flow .active, button { color: white; background: var(--ink) }
+i { font-size: 22px; font-style: normal; color: var(--ink) }
+label { font-weight: 600 }
+textarea, button { font: inherit; width: 100%; border-radius: 9px }
+textarea { padding: 12px; min-height: 84px; margin: 8px 0; border: 1px solid #c6d1db; color: inherit; resize: vertical }
+button { cursor: pointer; padding: 10px; border: none; font-weight: bold }
+button:hover { filter: brightness(1.13) }
+button:disabled { opacity: .6; cursor: wait }
+output { display: block; padding-top: 18px; white-space: pre-wrap; overflow-wrap: anywhere }
+.note { margin: 20px 0 36px; font-size: 14px }

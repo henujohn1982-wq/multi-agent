@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>多 Agent 协作实验室</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header><b><span class="logo">⌘</span> multi-agent</b><small>Spring Boot &nbsp; / &nbsp; Java 21</small></header>
+  <main>
+    <h1>多 Agent 协作实验室</h1>
+    <p>运行示例后，流程图会标出参与本次任务的 Agent。在线模式会将输入发送给对应的模型提供商。</p>
+    <div class="examples">
+      <form data-route="openai/support">
+        <div class="meta">OpenAI Java SDK <span class="mode">读取配置中</span></div>
+        <h2>客服分诊与转接</h2>
+        <p>分诊员选择一位专家接手对话。试试把问题改为“升级后无法登录”。</p>
+        <div class="flow">
+          <span data-agent="triage">分诊员</span><i>→</i>
+          <div><span data-agent="billing">账单专家</span><span data-agent="technical">技术支持</span></div>
+        </div>
+        <label for="ticket">客户问题</label>
+        <textarea id="ticket" maxlength="2000" required>同一个订单被重复扣款了，怎么申请退款？</textarea>
+        <button disabled>运行分诊 →</button>
+        <output aria-live="polite">等待运行</output>
+      </form>
+      <form data-route="google/review">
+        <div class="meta">Google ADK <span class="mode">读取配置中</span></div>
+        <h2>产品需求并行评审</h2>
+        <p>产品和技术专家独立评审，汇总员读取两份意见，整理上线前要确认的事项。</p>
+        <div class="flow">
+          <div><span data-agent="product">产品评审</span><span data-agent="engineering">技术评审</span></div>
+          <i>→</i><span data-agent="editor">汇总员</span>
+        </div>
+        <label for="requirement">产品需求</label>
+        <textarea id="requirement" maxlength="2000" required>支持商家按日期筛选订单，并导出 CSV 文件。</textarea>
+        <button disabled>运行评审 →</button>
+        <output aria-live="polite">等待运行</output>
+      </form>
+      <form data-route="agentscope/order">
+        <div class="meta">AgentScope 2.0 <span class="mode">读取配置中</span></div>
+        <h2>订单查询、取消与退款</h2>
+        <p>协调员先查询订单状态，未发货时再安排取消订单和退款申请，已发货则转售后处理。</p>
+        <div class="flow">
+          <span data-agent="coordinator">协调员</span><i>→</i>
+          <span data-agent="order_query">查单员</span><i>→</i>
+          <div><span data-agent="order_cancel">取消专员</span><span data-agent="refund">退款专员</span><span data-agent="after_sales">售后专员</span></div>
+        </div>
+        <label for="order">订单诉求</label>
+        <textarea id="order" maxlength="2000" required>帮我查询订单 10086，如果还没有发货就取消订单，并申请退款。</textarea>
+        <button disabled>运行示例 →</button>
+        <output aria-live="polite">等待运行</output>
+      </form>
+      <form data-route="agentscope/task">
+        <div class="meta">AgentScope 2.0 <span class="mode">读取配置中</span></div>
+        <h2>库存查询与采购草稿</h2>
+        <p>模型先查库存，再判断是否需要生成采购申请草稿，展示通用工具调用能力。</p>
+        <div class="flow">
+          <span data-agent="coordinator">协调员</span><i>→</i>
+          <span data-agent="inventory_query">库存专员</span><i>→</i>
+          <span data-agent="purchase_draft">采购专员</span>
+        </div>
+        <label for="inventory">运营任务</label>
+        <textarea id="inventory" maxlength="2000" required>帮我查询上海仓库 iPhone 17 的库存，如果不足 100 台，就生成采购申请草稿</textarea>
+        <button disabled>运行示例 →</button>
+        <output aria-live="polite">等待运行</output>
+      </form>
+    </div>
+    <p class="note">AgentScope 示例支持离线规则演示，也支持接入真实模型做自主工具调用。每次运行都会创建独立会话。</p>
+  </main>
+</body>
+</html>
